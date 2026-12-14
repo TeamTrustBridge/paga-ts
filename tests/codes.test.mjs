@@ -44,7 +44,12 @@ describe("code resolution", () => {
     assert.equal(resolveBusinessCode({ responseCode: 0 }), BusinessErrorCode.SUCCESS);
     assert.equal(resolveBusinessCode({ responseCode: 3 }), BusinessErrorCode.PENDING);
     assert.equal(resolveBusinessCode({ responseCode: -1 }), BusinessErrorCode.UNKNOWN_ERROR);
+    assert.equal(resolveBusinessCode({ responseCode: -3 }), BusinessErrorCode.INVALID_BULK_OPERATION_SIZE);
+    assert.equal(resolveBusinessCode({ responseCode: -4 }), BusinessErrorCode.MISSING_REFERENCE_NUMBER);
+    assert.equal(resolveBusinessCode({ responseCode: -8 }), BusinessErrorCode.MISSING_PROCESS_TYPE);
+    assert.equal(resolveBusinessCode({ responseCode: -9 }), BusinessErrorCode.INVALID_PROCESS_TYPE);
     assert.equal(resolveBusinessCode({ responseCode: 105 }), BusinessErrorCode.DUPLICATE_REFERENCE);
+    assert.equal(resolveBusinessCode({ responseCode: 106 }), BusinessErrorCode.INVALID_SOURCE_OF_FUNDS);
     assert.equal(resolveBusinessCode({ responseCode: 135 }), BusinessErrorCode.UNKNOWN_REFERENCE_NUMBER);
     assert.equal(resolveBusinessCode({ responseCode: 139 }), BusinessErrorCode.INSUFFICIENT_BALANCE);
   });
